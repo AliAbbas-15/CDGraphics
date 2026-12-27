@@ -97,20 +97,23 @@ nav a:hover {
     max-width: 820px;
 }
 
-/* Keep About text aligned with the My Projects heading */
+/* Keep About aligned with the same section container and My Projects */
 #about,
 #about.section {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 56px 20px;
-    text-align: auto;
+    box-sizing: border-box;
+    text-align: left;
 }
 
 #about h2,
 #about > h2 {
     width: 100%;
-    margin-right: 0;
-    margin-left: 0;
+    max-width: 100%;
+    margin: 0 0 20px;
+    padding: 0;
     text-align: left;
 }
 
@@ -118,9 +121,8 @@ nav a:hover {
 #about > .text,
 #about p {
     width: 100%;
-    max-width: 1100px;
-    margin-right: 0;
-    margin-left: 0;
+    max-width: 100%;
+    margin: 0;
     padding: 0;
     text-align: left;
 }
