@@ -97,33 +97,35 @@ nav a:hover {
     max-width: 820px;
 }
 
-/* About Main Image */
-
-#about {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+/* Keep About text aligned with the My Projects heading */
+#about,
+#about.section {
     max-width: 1100px;
     margin: 0 auto;
     padding: 56px 20px;
-    /* text-align: left; */
-    clear: both;
 }
 
 #about h2 {
-    order: 1;
+    text-align: left;
 }
+
+#about .text {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0;
+}
+
+/* About Main Image */
 
 #about img,
 .about img,
 .about-main-image,
 .about-image {
-    order: 2;
-
     display: block;
-    width: min(100%, 520px);
+    width: auto;
     height: auto;
-    max-height: none;
+    max-width: 100%;
+    max-height: 820px;
     margin: 20px auto 28px;
     border: 2px solid var(--sun);
     border-radius: 16px;
@@ -233,7 +235,8 @@ strong {
     .about img,
     .about-main-image,
     .about-image {
-        width: 100%;
+        width: auto;
+        max-width: 100%;
         max-height: 420px;
         margin: 16px auto 22px;
         border-radius: 12px;
@@ -486,7 +489,7 @@ strong {
     max-width: 820px;
     margin: 0 auto 24px;
     padding: 16px;
-    border: 1px solid #551c1c;
+    border: 1px solid #55451c;
     border-radius: 12px;
     background: #080808;
 }
@@ -498,7 +501,7 @@ strong {
 .comment-section form input,
 .comment-section form textarea {
     width: 100%;
-    border: 1px solid #551c1c;
+    border: 1px solid #55451c;
     border-radius: 10px;
     background: #111;
     color: #fff;
@@ -606,7 +609,7 @@ strong {
         border: 0;
         border-radius: 8px;
         padding: 24px;
-        box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3);
+        box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
       }
       #admin-login-dialog::backdrop {
         background: rgb(0 0 0 / 50%);
