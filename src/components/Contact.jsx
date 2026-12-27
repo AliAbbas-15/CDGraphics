@@ -5,7 +5,7 @@ export default function Contact() {
         <h2>Contact Us</h2>
 
         
-        <a href="tel:+923151234413"
+        <a href="tel:+92 323 1803602"
            className="phone-logo"
            title="Call Us"
            aria-label="Call +92 315 1234413">
@@ -17,7 +17,7 @@ export default function Contact() {
         </a>
 
         
-        <a href="https://wa.me/923151234413"
+        <a href="https://wa.me/92 323 1803602"
            className="whatsapp-logo"
            target="_blank"
            rel="noopener noreferrer"
@@ -31,7 +31,7 @@ export default function Contact() {
         </a>
 
         
-        <a href="https://www.instagram.com/l_f4k3_sm1l3_l/"
+        <a href=""
            className="instagram-logo"
            target="_blank"
            rel="noopener noreferrer"
@@ -47,7 +47,7 @@ export default function Contact() {
         </a>
 
         
-        <a href="https://www.youtube.com/channel/UC5mi9t6zonKebb195Fut2Ww"
+        <a href=""
            className="youtube-logo"
            target="_blank"
            rel="noopener noreferrer"
