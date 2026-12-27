@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="./" />
+    <link rel="stylesheet" href="./src/index.css" />
+    <title>AA Graphics</title>
+    <link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0d6efd" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    </head>
+  <body>
+    <div id="root"></div>
+    <section class="contact-form" aria-label="Contact form">
+      <a
+        href="https://form.jotform.com/263565229686067"
+        target="_blank"
+        rel="noopener noreferrer"
+        role="button"
+      >
+        Open Project Form
+      </a>
+    </section>
+
+    <section class="comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Leave a Comment</h2>
+      <form class="comment-form">
+        <label for="comment-name">Name</label>
+        <input id="comment-name" name="name" type="text" required />
+
+        <label for="comment-message">Comment</label>
+        <textarea id="comment-message" name="comment" rows="5" required></textarea>
+
+        <button type="submit">Post Comment</button>
+      </form>
+      <div id="comment-list" aria-live="polite"></div>
+      <button id="admin-toggle" type="button">Admin login</button>
+    </section>
+    <dialog id="admin-login-dialog" aria-labelledby="admin-login-heading">
+      <form id="admin-login-form" method="dialog">
+        <h2 id="admin-login-heading">Admin login</h2>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" type="password" required />
+        <button type="submit">Log in</button>
+        <button type="button" id="admin-login-cancel">Cancel</button>
+      </form>
+    </dialog>
+
+    <script>
+      const commentForm = document.querySelector('.comment-form');
+      const commentList = document.getElementById('comment-list');
+      const databaseUrl = 'https://aagraphics-6e8c0-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const commentsUrl = `${databaseUrl}/comments.json`;
+      const dataurl = `${databaseUrl}/data.json`;
+      // Change this value. Client-side checks are not secure by themselves;
+      // configure Firebase Database Rules to restrict deletes to authenticated admins.
+      const adminPassword = 'aliabbas786';
+      let isAdmin = false;
+      const adminToggle = document.getElementById('admin-toggle');
+      const adminLoginDialog = document.getElementById('admin-login-dialog');
+      const adminLoginForm = document.getElementById('admin-login-form');
+
+      adminToggle.addEventListener('click', () => {
+        if (isAdmin) {
+          isAdmin = false;
+          adminToggle.textContent = 'Admin login';
+        } else {
+          document.getElementById('admin-password').value = '';
+          adminLoginDialog.showModal();
+          document.getElementById('admin-password').focus();
+          return;
+        }
+        renderComments();
+      });
+
+      document.getElementById('admin-login-cancel').addEventListener('click', () => {
+        adminLoginDialog.close();
+      });
+
+      adminLoginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const password = document.getElementById('admin-password').value;
+        adminLoginDialog.close();
+        if (password === adminPassword) {
+          isAdmin = true;
+          adminToggle.textContent = 'Admin logout';
+        } else {
+          window.alert('Incorrect admin password.');
+        }
+        renderComments();
+      });
+
+      async function getComments() {
+        try {
+          const response = await fetch(commentsUrl);
+          if (!response.ok) throw new Error('Could not load comments');
+
+          const data = await response.json();
+          if (!data) return [];
+
+          return Object.entries(data)
+            .map(([id, comment]) => ({ id, ...comment }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
+      }
+
+      async function renderComments() {
+        const comments = await getComments();
+        commentList.replaceChildren();
+
+        if (comments === null) {
+          const errorMessage = document.createElement('p');
+          errorMessage.textContent = 'Comments could not be loaded.';
+          commentList.appendChild(errorMessage);
+          return;
+        }
+
+        if (comments.length === 0) {
+          return;
+        }
+
+        comments.forEach(({ id, name, comment }) => {
+          const article = document.createElement('article');
+          const author = document.createElement('strong');
+          const message = document.createElement('p');
+
+          author.textContent = name;
+          message.textContent = comment;
+          article.append(author, message);
+          if (isAdmin) {
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.textContent = 'Delete';
+            deleteButton.setAttribute('aria-label', `Delete comment by ${name}`);
+            deleteButton.addEventListener('click', () => deleteComment(id));
+            article.appendChild(deleteButton);
+          }
+          commentList.appendChild(article);
+        });
+      }
+
+      async function deleteComment(id) {
+        try {
+          const response = await fetch(`${databaseUrl}/comments/${encodeURIComponent(id)}.json`, {
+            method: 'DELETE'
+          });
+
+          if (!response.ok) throw new Error('Could not delete comment');
+          await renderComments();
+        } catch (error) {
+          console.error(error);
+          alert('Comment could not be deleted. Please check Firebase database rules.');
+        }
+      }
+
+      commentForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById('comment-name').value.trim();
+        const comment = document.getElementById('comment-message').value.trim();
+        if (!name || !comment) return;
+
+        try {
+          const response = await fetch(commentsUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, comment, createdAt: Date.now() })
+          });
+
+          if (!response.ok) throw new Error('Could not save comment');
+
+          commentForm.reset();
+          await renderComments();
+        } catch (error) {
+          console.error(error);
+          alert('Comment could not be posted. Please check Firebase database rules.');
+        }
+      });
+
+      renderComments();
+    </script>
+
+    <script type="module" src="./src/main.jsx"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+  }
+</script>
+  </body>
+</html>
