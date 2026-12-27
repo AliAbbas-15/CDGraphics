@@ -1,36 +1,125 @@
-name: Deploy
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: npm run build
-      - run: ls -la dist dist/.well-known || true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-          include-dot-files: true
-          deploy:
-    needs: deploy # ya build job ka naam jo bhi ho
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-      
+name
+:
+Deploy
+
+Copy path
+
+on
+:
+
+Copy path
+
+push
+:
+
+Copy path
+
+branches
+:
+
+Copy path
+0
+:
+main
+
+Copy path
+workflow_dispatch
+:
+null
+
+Copy path
+
+permissions
+:
+
+Copy path
+contents
+:
+read
+
+Copy path
+pages
+:
+write
+
+Copy path
+id-token
+:
+write
+
+Copy path
+
+concurrency
+:
+
+Copy path
+group
+:
+pages
+
+Copy path
+cancel-in-progress
+:
+false
+
+Copy path
+
+jobs
+:
+
+Copy path
+
+build
+:
+
+Copy path
+runs-on
+:
+ubuntu-latest
+
+Copy path
+
+steps
+:
+6 items
+
+Copy path
+
+deploy
+:
+
+Copy path
+needs
+:
+build
+
+Copy path
+runs-on
+:
+ubuntu-latest
+
+Copy path
+
+environment
+:
+
+Copy path
+name
+:
+github-pages
+
+Copy path
+url
+:
+${{ steps.deployment.outputs.page_url }}
+
+Copy path
+
+steps
+:
+
+Copy path
+
+0
+:
+3 keys
