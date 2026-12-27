@@ -16,11 +16,7 @@ Copy path
 
 branches
 :
-
-Copy path
-0
-:
-main
+1 item
 
 Copy path
 workflow_dispatch
@@ -102,24 +98,10 @@ Copy path
 
 environment
 :
-
-Copy path
-name
-:
-github-pages
-
-Copy path
-url
-:
-${{ steps.deployment.outputs.page_url }}
+2 keys
 
 Copy path
 
 steps
 :
-
-Copy path
-
-0
-:
-3 keys
+1 item
