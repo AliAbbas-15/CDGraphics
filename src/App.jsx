@@ -36,7 +36,7 @@ export default function App() {
       <section id="about" className="section text">
         <h2>About CD Graphics</h2>
         <p>{content.aboutText}</p>
-        <img id="about-img" src={content.Aboutimage || content.aboutImage || ""} alt="About CD Graphics" />
+        <img id="about-img" src={content.aboutimagemain || content.Aboutimage || content.aboutImage || ""} alt="About CD Graphics" />
       </section>
 
       <Contact />
