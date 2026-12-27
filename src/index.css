@@ -106,7 +106,7 @@ nav a:hover {
     max-width: 1100px;
     margin: 0 auto;
     padding: 56px 20px;
-    text-align: left;
+    /* text-align: left; */
     clear: both;
 }
 
