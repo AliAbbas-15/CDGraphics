@@ -34,8 +34,9 @@ export default function App() {
       <Gallery />
 
       <section id="about" className="section text">
-        <h2>About AA Graphics</h2>
+        <h2>About CD Graphics</h2>
         <p>{content.aboutText}</p>
+        <img id="about-img" src={content.Aboutimage || content.aboutImage || ""} alt="About CD Graphics" />
       </section>
 
       <Contact />
