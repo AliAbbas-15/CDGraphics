@@ -100,6 +100,7 @@ nav a:hover {
 /* Keep About aligned with the same section container and My Projects */
 #about,
 #about.section {
+    display: block;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
@@ -120,10 +121,13 @@ nav a:hover {
 #about .text,
 #about > .text,
 #about p {
+    display: block;
     width: 100%;
     max-width: 100%;
     margin: 0;
     padding: 0;
+    float: none;
+    clear: both;
     text-align: left;
 }
 
@@ -139,6 +143,8 @@ nav a:hover {
     max-width: 100%;
     max-height: 820px;
     margin: 20px auto 28px;
+    float: none;
+    clear: both;
     border: 2px solid var(--sun);
     border-radius: 16px;
     object-fit: contain;
